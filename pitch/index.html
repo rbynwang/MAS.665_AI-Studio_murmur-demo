@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murmur: agent network for community energy coordination</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="pitch.css?v=3">
+</head>
+<body>
+
+<!-- The cover: the deck's first slide. The squares are placed by pitch.js. -->
+<header class="hero" id="top">
+  <div class="flock" aria-hidden="true"></div>
+  <div class="cover">
+    <img class="mark" src="assets/murmur_wordmark.svg" alt="murmur" width="592" height="96">
+    <p class="tag">Agent network for community energy coordination</p>
+  </div>
+  <p class="corner left">48 evenings · 200 homes · 2 buildings</p>
+  <a class="corner right" href="#problem">Scroll <i aria-hidden="true">↓</i></a>
+</header>
+
+<!-- The one link to the demo that stays on screen. Every demo link on this page carries data-demo, and goes one folder up, to the
+     demo page's bare address: with no #view in it, that page reads the live.json beside it and opens Live where the network answers. -->
+<nav class="pill" aria-label="Murmur">
+  <a class="home" href="#top"><img src="assets/murmur_wordmark.svg" alt="murmur, back to the top" width="592" height="96"></a>
+  <a class="go" data-demo href="../">Open live demo</a>
+</nav>
+
+<main>
+  <section class="say" id="problem">
+    <p class="kick">The problem</p>
+    <h2 class="rise">Home batteries, EVs and solar panels hold a lot of flexible energy use.
+      <span>They are managed separately, while the central grid runs short.</span></h2>
+    <p class="sub rise">What is missing is a secured and shared way to coordinate energy and negotiate flexibility.</p>
+  </section>
+
+  <section class="band" id="tiers">
+    <p class="kick">The network</p>
+    <h2 class="rise">Murmur links three tiers of agents, each with its own owner.</h2>
+    <p class="sub rise">Every message between them is signed, and travels through NANDA Town.</p>
+    <ol class="cols three">
+      <li class="rise" data-role="buyers">
+        <p class="lab">01 · Buyers</p>
+        <h3>An aggregator and its buyers</h3>
+        <p>A utility, a grid operator or an aggregator orders a cut in the evening peak, and pays for what the meters show.</p>
+      </li>
+      <li class="rise" data-role="community">
+        <p class="lab">02 · Community</p>
+        <h3>A community coordinator</h3>
+        <p>Gathers its members' offers into one promise, fills the gap when a member falls short, and checks every signed meter reading.</p>
+      </li>
+      <li class="rise" data-role="members">
+        <p class="lab">03 · Members</p>
+        <h3>An agent in every home and building</h3>
+        <p>Offers to draw less power in an evening window, and acts only inside its owner's limits.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="evening">
+    <p class="kick">One evening on the network</p>
+    <h2 class="rise">An order goes down. A promise comes back. The meters settle it.</h2>
+    <ol class="cols four">
+      <li class="rise" data-role="buyers">
+        <p class="lab">01 · Order</p>
+        <p>Grid buyers place an order for the evening cut.</p>
+      </li>
+      <li class="rise" data-role="community">
+        <p class="lab">02 · Promise</p>
+        <p>The community coordinator dispatches that order, selects each home's offers, holds back a margin and signs a contract.</p>
+      </li>
+      <li class="rise" data-role="members">
+        <p class="lab">03 · Fill</p>
+        <p>If any node falls short, the coordinator shifts the gap across neighbors. The grid gets the cut it was promised.</p>
+      </li>
+      <li class="rise" data-role="settle">
+        <p class="lab">04 · Settle</p>
+        <p>A referee re-checks the report, and buyers pay strictly by the meter for what nodes delivered.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="band" id="owner">
+    <p class="kick">The owner's side</p>
+    <h2 class="rise">The owner has the final say.</h2>
+    <p class="sub rise">Code decides every amount. A small language model only reads what people write to their agent, and words the reports.</p>
+    <ol class="cols four note">
+      <li class="rise">
+        <p class="lab">01 · The owner writes</p>
+        <p class="bubble">Going away tonight, need a full battery</p>
+      </li>
+      <li class="rise">
+        <p class="lab">02 · The model reads it</p>
+        <p class="code">set_owner_wish(<br>wish=keep_battery_full,<br>until=tonight)</p>
+        <p class="fine">A note can only become a limit.</p>
+      </li>
+      <li class="rise">
+        <p class="lab">03 · Code plans again</p>
+        <p class="bubble home">Got it: keeping the battery full, as you asked, so I'm giving 12.5 kW tonight instead of 13.7.</p>
+      </li>
+      <li class="rise">
+        <p class="lab">04 · The guard checks</p>
+        <p>Every device call is checked against the owner's limits before a sealed command reaches a driver.</p>
+      </li>
+    </ol>
+    <p class="src">The note, the model's answer and the reply are from one recorded run: Home 71, the evening of 28 January 2025.</p>
+  </section>
+
+  <section id="results">
+    <p class="kick">The test</p>
+    <h2 class="rise">Across 48 of ENGIE's peak evenings, the community fell 1.2% short of its promise.
+      <span>Without the community agent: 8.8%.</span></h2>
+    <ul class="figures">
+      <li class="rise"><b>48</b><p>evening peaks of ENGIE's 2025</p></li>
+      <li class="rise"><b>200 + 2</b><p>simulated homes and buildings in one ENGIE community</p></li>
+      <li class="rise"><b>151 MWh</b><p>cut from the evening peak by shifting use and discharging batteries</p></li>
+      <li class="rise"><b>$933</b><p>earned by a home on average over the 48 evenings, the modest case</p></li>
+    </ul>
+    <p class="src">Short of the promise is the mean of the 48 evenings. Sources: ENGIE's 2025 release, simulated Massachusetts homes, 576 recorded offline runs. Counted: batteries, thermostats, water heaters and paused car charging.</p>
+  </section>
+</main>
+
+<!-- The close: the cover again, the vision line and the way into the demo. -->
+<footer class="close">
+  <div class="flock" aria-hidden="true"></div>
+  <p class="vision rise">Like birds in a murmuration, each node makes a small move and the community moves as one.</p>
+  <a class="go big" data-demo href="../">Open live demo <i aria-hidden="true">→</i></a>
+  <img class="mark" src="assets/murmur_wordmark.svg" alt="murmur" width="592" height="96">
+  <p class="corner left">Agent network for community energy coordination</p>
+  <a class="corner right" href="#top">Back to the top <i aria-hidden="true">↑</i></a>
+</footer>
+
+<template id="t-square"><i></i></template>
+<script src="pitch.js?v=3"></script>
+</body>
+</html>
