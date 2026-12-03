@@ -1,7 +1,7 @@
 /* The demo page's frame: the page's map on the left and, in the Live user view, the owner's panel on the right.
-   The panel is the deck's first phone: a black shell, grey glass, white panels with no
-   borders, Cabin, the deck's blue. It is drawn 470 wide, as tall as its column allows (992 at most), and a narrower column
-   shows it smaller as one piece (--s), so every size in it keeps its proportion. */
+   The panel is the deck's first phone without its shell: a grey ground, white panels with no borders, Cabin, the deck's
+   blue. No phone is drawn around it: a viewer opens this page on a phone of their own. It has the whole column. It is drawn
+   for a column 500 wide, and a narrower column shows it smaller as one piece (--s), so every size in it keeps its proportion. */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; overflow: hidden; }
 body { --side: clamp(360px, 27vw, 520px); display: flex; flex-direction: column; background: #FFFFFF; color: #18181A; font: 15px/1.4 Cabin, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
@@ -33,12 +33,11 @@ body:not([data-mode="user"]) .side { display: none; }
 .seg button[aria-pressed="true"] { background: #000000; color: #FFFFFF; }
 .seg button:focus-visible, .picks button:focus-visible, .cmds button:focus-visible, .send:focus-visible, .prompt button:focus-visible { outline: 2px solid #0044FF; outline-offset: 2px; }
 
-/* the owner's panel: a phone in the middle of its column. The shell, its island, and the glass that holds a view */
-.side { position: relative; min-width: 0; min-height: 0; overflow: hidden; border-left: 1px solid #C9C9CE; background: #FFFFFF; }
-.sheet { position: absolute; left: 50%; top: 10px; width: 470px; height: min(992px, calc((100% - 20px) / var(--s, 1))); margin-left: -235px; border-radius: 62px; background: #111113; transform: scale(var(--s, 1)); transform-origin: 50% 0; }
-.sheet::after { content: ""; position: absolute; left: 50%; top: 25px; width: 118px; height: 32px; margin-left: -59px; border-radius: 999px; background: #000000; box-shadow: 0 0 0 1px #2A2A2E; z-index: 5; }
-.view { position: absolute; inset: 13px; border-radius: 50px; overflow: hidden; display: flex; flex-direction: column; background: #F3F3F5; }
-.top { flex: 0 0 auto; height: 58px; margin-top: 42px; padding: 0 22px; display: flex; align-items: center; gap: 10px; }
+/* the owner's panel: the column, whole */
+.side { position: relative; min-width: 0; min-height: 0; overflow: hidden; border-left: 1px solid #C9C9CE; background: #F3F3F5; }
+.sheet { position: absolute; left: 0; top: 0; width: calc(100% / var(--s, 1)); height: calc(100% / var(--s, 1)); transform: scale(var(--s, 1)); transform-origin: 0 0; }
+.view { position: absolute; inset: 0; display: flex; flex-direction: column; background: #F3F3F5; }
+.top { flex: 0 0 auto; height: 58px; padding: 0 22px; display: flex; align-items: center; gap: 10px; }
 .top b { font: 700 24px/1.1 Cabin, sans-serif; letter-spacing: -.01em; }
 /* what the panel is showing: the live network's evening, or the one recorded run the page carries. Empty until that is known */
 .rec { padding: 2px 9px 3px; border: 1px solid #F6B79A; border-radius: 999px; font: 700 11px/1.4 Cabin, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #C23C00; white-space: nowrap; }

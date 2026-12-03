@@ -25,7 +25,7 @@ window.Panel = (function () {
   const down = (box) => { if (box.id === 'lines' || !narrow.matches) box.scrollTop = box.scrollHeight; };
   function warn(words, tone) { [$('meta'), $('meta-term')].forEach((m) => { m.textContent = words; m.dataset.tone = tone || ''; }); }
   function why(words, tone) { $('why').textContent = words; $('why').dataset.tone = tone || ''; $('why').hidden = !words; }
-  /* what can be started: large tiles, or small chips that leave the glass to the conversation. "Scenarios" switches between
+  /* what can be started: large tiles, or small chips that leave the panel to the conversation. "Scenarios" switches between
      the two. Until the reader has pressed it, the tiles are large while the conversation is empty and small once it has begun.
      On a phone they are always large. */
   function lay() { const on = S.open || narrow.matches; $('start').dataset.small = on ? '' : '1'; $('more').setAttribute('aria-expanded', String(on)); }

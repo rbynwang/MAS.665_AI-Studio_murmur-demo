@@ -1,5 +1,5 @@
-/* What is on the phone's glass, in the owner's panel's two views. The owner's view is the presentation's first phone
-   of the deck: what the home is connected to, what it knows, the conversation, and at the foot what can be started.
+/* What is in the owner's panel's two views. The owner's view is the presentation's first phone without its shell: what the
+   home is connected to, what it knows, the conversation, and at the foot what can be started.
    The terminal is the same record, printed row by row, on the deck's black. */
 .pill[data-tone="done"] { background: #18181A; color: #FFFFFF; }
 .scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0 16px 10px; scrollbar-width: none; scroll-behavior: smooth; }
@@ -69,9 +69,9 @@
 
 /* the foot of the owner's view: what can be started, then the box to write in.
    What can be started is large tiles or, made small by "Scenarios", a chip for the note and six for the grid, which leave
-   the glass to the conversation. Live, both can be used at any time and are never switched off; the recorded run makes
+   the panel to the conversation. Live, both can be used at any time and are never switched off; the recorded run makes
    them small, and switches the foot off, while it plays. */
-.dock { flex: 0 0 auto; padding: 4px 14px 20px; }
+.dock { flex: 0 0 auto; padding: 4px 14px 14px; }
 .start .lab { margin: 10px 8px 7px; }
 .pick { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 5px 14px; width: 100%; padding: 14px 14px 15px 18px; border-radius: 20px; background: #18181A; color: #FFFFFF; text-align: left; }
 .pick span { grid-column: 1 / -1; font: 700 11.5px/1.3 Cabin, sans-serif; letter-spacing: .09em; text-transform: uppercase; color: #C2FF01; }

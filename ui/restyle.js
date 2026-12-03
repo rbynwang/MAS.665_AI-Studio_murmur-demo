@@ -2,7 +2,7 @@
    recorded replay (the page's own Split view and Data view), and once in its own Live mode, asking the live network.
    It dresses both with the deck's colours (deck_theme.css), the map by names only (map_names.css) and the frame's own rules
    (page_frame.css; in the live page, on a phone, page_narrow.css too), switches between the three views, fits the owner's
-   phone to its column and flips the panel between its two views.
+   panel to its column and flips the panel between its two views.
 
    The live network's address is the one in this page's link (?live=<address>) or, with none, the one in live.json beside it
    ({"live": "<address>"}). It is used only once its /live/state.json has answered; with no answer the page stays on the
@@ -41,11 +41,11 @@ window.Preview = (function () {
   hear(document);
   window.addEventListener('scroll', top, { passive: true });
 
-  /* ---- the owner's panel: a phone drawn 470 wide and shown smaller, as one piece, in a narrower column; its two views.
-          On a phone nothing is scaled and no phone is drawn: the page and the panel take the phone's own width, and the
-          live page is as tall as what it holds, so the whole of it scrolls as one page. */
+  /* ---- the owner's panel: drawn for a column 500 wide and shown smaller, as one piece, in a narrower one; its two views.
+          On a phone nothing is scaled: the page and the panel take the phone's own width, and the live page is as tall as
+          what it holds, so the whole of it scrolls as one page. */
   const fit = $('fit'), sheet = $('sheet'), left = $('left');
-  function size() { sheet.style.setProperty('--s', narrow.matches ? '1' : Math.max(0.6, Math.min(1, (fit.clientWidth - 24) / 470)).toFixed(4)); }
+  function size() { sheet.style.setProperty('--s', narrow.matches ? '1' : Math.max(0.7, Math.min(1, fit.clientWidth / 500)).toFixed(4)); }
   function zoom() { [replay, live].forEach((f) => f.style.setProperty('--z', narrow.matches ? '1' : Math.min(1, left.clientWidth / 1180).toFixed(4))); }
   let most = 0, wide = 0;                               /* the tallest the live page has been at this width: it only grows, so a short
                                                            step does not pull the owner's view up under a reader */

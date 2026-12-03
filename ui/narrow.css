@@ -3,8 +3,7 @@
    it holds (restyle.js), and the live page lays its map out for the phone's width (page_narrow.css). The panel's two views are
    both shown, each under its own title, so their switch is put away. In the owner's view what can be started comes before the
    conversation, which grows downward. The terminal, last, is the one box that scrolls by itself: a window on the rows, which
-   printed whole run to some fifteen screens.
-   No phone is drawn on a phone: the reader's own is the shell. */
+   printed whole run to some fifteen screens. */
 @media (max-width: 760px) {
   .modes { position: sticky; top: 0; z-index: 5; flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 12px; background: #FFFFFF; }
   .brand img { width: 84px; }
@@ -24,11 +23,10 @@
 
   /* the owner's panel: both views, in the page's own flow */
   .side { height: auto; overflow: visible; border-top: 0; background: #F3F3F5; }
-  .sheet { position: static; width: auto; height: auto; margin: 0; border-radius: 0; background: none; transform: none; }
-  .sheet::after { content: none; }
-  .view { position: static; border-radius: 0; overflow: visible; }
+  .sheet { position: static; width: auto; height: auto; transform: none; }
+  .view { position: static; }
   .side .sheet .view[hidden] { display: flex !important; }
-  .top { height: auto; min-height: 48px; margin-top: 0; flex-wrap: wrap; padding: 6px 16px; gap: 6px 8px; }
+  .top { height: auto; min-height: 48px; flex-wrap: wrap; padding: 6px 16px; gap: 6px 8px; }
   .top b { font-size: 21px; white-space: nowrap; }
   .pill { padding: 4px 10px 5px; font-size: 12.5px; }
   .scroll { display: contents; }

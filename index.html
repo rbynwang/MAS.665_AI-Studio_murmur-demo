@@ -6,22 +6,22 @@
 <title>Murmur live demo: the agent network, and one home as its owner sees it</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="ui/restyle.css?v=12">
-<link rel="stylesheet" href="ui/phone.css?v=12">
-<link rel="stylesheet" href="ui/narrow.css?v=4">
+<link rel="stylesheet" href="ui/restyle.css?v=13">
+<link rel="stylesheet" href="ui/phone.css?v=13">
+<link rel="stylesheet" href="ui/narrow.css?v=5">
 </head>
 <body>
 
 <!-- Left: the page itself, as built (Murmur_NG_Agent_Network_v6_Split_View.html, untouched), dressed by the script with the
      deck's colours. It is held twice: as the recorded replay, and in its own Live mode, where it asks the live network.
-     Right, in the Live user view: one home's panel as its owner sees it, on the deck's phone. It has two views.
+     Right, in the Live user view: one home's panel as its owner sees it, with no phone drawn around it. It has two views.
      With a live network (the address in ?live=, or in live.json beside this page) the panel shows that home's rows of the
      evening now playing, in step with the map. With none, the page says "recorded run" and the panel plays the one run it
      carries: data/home71_run.json, copied from the home's decision log as the record door serves it. The words on this page
      that are not from a run's rows are the labels.
      Top: the logo, which leads to the front page (pitch/), the page's three views, and beside them the panel's two. Split view
      and Data view are the recorded page's own, whole, switched by the page's own tabs. Live user opens first.
-     On a phone the three parts follow one another down one page, with no phone drawn: the network, the owner's view, the terminal. -->
+     On a phone the three parts follow one another down one page: the network, the owner's view, the terminal. -->
 <header class="modes">
   <a class="brand" href="pitch/"><img src="pitch/assets/murmur_wordmark.svg" alt="murmur: back to the front page" width="592" height="96"></a>
   <div class="seg" id="modes" role="group" aria-label="The page shows">
@@ -108,9 +108,9 @@
 <template id="t-row"><section class="row"><h4><b></b><i></i></h4></section></template>
 <template id="t-rl"><p><i></i><span></span></p></template>
 
-<script src="ui/restyle.js?v=15"></script>
+<script src="ui/restyle.js?v=16"></script>
 <script src="ui/run_lines.js?v=6"></script>
-<script src="ui/phone.js?v=14"></script>
+<script src="ui/phone.js?v=15"></script>
 <script src="ui/follow.js?v=1"></script>
 </body>
 </html>
