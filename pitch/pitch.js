@@ -1,4 +1,4 @@
-/* The pitch page's two small behaviours: the cover's grid of squares, and text that rises into place as it is reached.
+/* The pitch pages' small behaviours: the cover's grid of squares, the tab of the part on screen, and text that rises into place as it is reached.
    The squares follow the deck's cover: one every 307 px across and 250 px down, blue, with a few in violet and orange.
    Each square drifts a little, a moment after its neighbour, so the grid moves as one flock. */
 (() => {
@@ -9,7 +9,7 @@
   const pill = document.querySelector('.pill');
 
   /* The places a square must leave clear, as the cover does behind its wordmark: the words and links that share the
-     square's ground, and the pill where it rests over the foot of the cover and of the close. Each is [left, top, right, bottom] in the box. */
+     square's ground, and the pinned bar where it rests over the head of the cover and of the close. Each is [left, top, right, bottom] in the box. */
   function clear(box) {
     const at = box.getBoundingClientRect(), p = pill.getBoundingClientRect();
     const words = [...box.parentElement.children].filter((e) => e !== box).map((e) => e.getBoundingClientRect())
@@ -46,6 +46,18 @@
   window.addEventListener('load', place);
   let wait = 0;
   window.addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(place, 120); });
+
+  /* The tab of a part of this page (How it works) is marked while that part, or a section that belongs to it, crosses the
+     middle of the screen. A tab that leads to another page is marked in that page's own markup. */
+  const tab = document.querySelector('.tabs [data-part]');
+  if (tab && 'IntersectionObserver' in window) {
+    const part = tab.dataset.part, on = new Set();
+    const mid = new IntersectionObserver((hits) => {
+      hits.forEach((hit) => (hit.isIntersecting ? on.add(hit.target) : on.delete(hit.target)));
+      if (on.size) tab.setAttribute('aria-current', 'true'); else tab.removeAttribute('aria-current');
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    [document.getElementById(part), ...document.querySelectorAll(`[data-${part}]`)].filter(Boolean).forEach((e) => mid.observe(e));
+  }
 
   const rising = [...document.querySelectorAll('.rise')];
   if (!('IntersectionObserver' in window)) { rising.forEach((e) => e.classList.add('in')); return; }

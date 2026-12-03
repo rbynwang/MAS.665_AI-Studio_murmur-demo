@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="pitch.css?v=7">
+<link rel="stylesheet" href="pitch.css?v=8">
 </head>
 <body>
 
@@ -23,9 +23,9 @@
       <li><a href="https://www.linkedin.com/in/robyn-wang">
         <img src="assets/qr_linkedin.png?v=2" alt="QR code: Robyn Wang on LinkedIn" width="592" height="592">
         <b>LinkedIn</b><span>linkedin.com/in/robyn-wang</span></a></li>
-      <li><a data-demo href="../">
-        <img src="assets/qr_demo.png" alt="QR code: the live demo" width="656" height="656">
-        <b>Live demo</b><span>rbynwang.github.io/MAS.665_AI-Studio_murmur-demo</span></a></li>
+      <li><a data-demo href="../demo.html">
+        <img src="assets/qr_live.png" alt="QR code: the live demo" width="720" height="720">
+        <b>Live demo</b><span>rbynwang.github.io/MAS.665_AI-Studio_murmur-demo/demo.html</span></a></li>
       <li><a href="https://github.com/rbynwang/murmur-dev">
         <img src="assets/qr_github.png" alt="QR code: the code on GitHub" width="592" height="592">
         <b>GitHub</b><span>github.com/rbynwang/murmur-dev</span></a></li>
@@ -34,11 +34,18 @@
   <a class="corner right" href="#problem">Scroll <i aria-hidden="true">↓</i></a>
 </header>
 
-<!-- The one link to the demo that stays on screen. Every demo link on this page carries data-demo, and goes one folder up, to the
-     demo page's bare address: with no #view in it, that page reads the live.json beside it and opens Live where the network answers. -->
+<!-- The bar that stays on screen, the same on the three pages: the logo, the three tabs and the one link to the demo. How it
+     works is a part of this page; Framework and Benchmark are pages of their own. Every demo link carries data-demo, and goes one folder up, to the
+     demo page (demo.html): with no #view in its address, that page reads the live.json beside it and opens Live where the network answers.
+     The site's bare address, one folder up, opens this page. -->
 <nav class="pill" aria-label="Murmur">
   <a class="home" href="#top"><img src="assets/murmur_wordmark.svg" alt="murmur, back to the top" width="592" height="96"></a>
-  <a class="go" data-demo href="../">Open live demo</a>
+  <ul class="tabs">
+    <li><a href="#how" data-part="how">How it works</a></li>
+    <li><a href="framework.html">Framework</a></li>
+    <li><a href="benchmark.html">Benchmark</a></li>
+  </ul>
+  <a class="go" data-demo href="../demo.html">Open live demo</a>
 </nav>
 
 <main>
@@ -70,10 +77,11 @@
         <p>Offers to draw less power in an evening window, and acts only inside its owner's limits.</p>
       </li>
     </ol>
+    <a class="more rise" href="framework.html">The framework, tier by tier <i aria-hidden="true">→</i></a>
   </section>
 
-  <section id="evening">
-    <p class="kick">One evening on the network</p>
+  <section id="how">
+    <p class="kick">How it works · One evening on the network</p>
     <h2 class="rise">An order goes down. A promise comes back. The meters settle it.</h2>
     <ol class="cols four">
       <li class="rise" data-role="buyers">
@@ -93,9 +101,14 @@
         <p>A referee re-checks the report, and buyers pay strictly by the meter for what nodes delivered.</p>
       </li>
     </ol>
+    <figure class="plate rise">
+      <a href="assets/diagrams/node_day.svg"><img src="assets/diagrams/node_day.svg" width="1920" height="1080" loading="lazy"
+        alt="One day in each node. The day before: 1 Read schedule (code), 2 Forecast (ML), 3 Check devices (code), 4 Sellable power (code), 5 Decide offer (AI), 6 Accept (AI). On the day: 7 Watch (code), every 5 minutes; 8 Exception (AI), when needed. After: 9 Report (AI)."></a>
+      <figcaption>One day in each node. Deck, slide 8.</figcaption>
+    </figure>
   </section>
 
-  <section class="band" id="owner">
+  <section class="band" id="owner" data-how>
     <p class="kick">The owner's side</p>
     <h2 class="rise">The owner has the final say.</h2>
     <p class="sub rise">Code decides every amount. A small language model only reads what people write to their agent, and words the reports.</p>
@@ -131,6 +144,7 @@
       <li class="rise"><b>151 MWh</b><p>cut from the evening peak by shifting use and discharging batteries</p></li>
       <li class="rise"><b>$933</b><p>earned by a home on average over the 48 evenings, the modest case</p></li>
     </ul>
+    <a class="more rise" href="benchmark.html">The benchmark, evening by evening <i aria-hidden="true">→</i></a>
     <p class="src">Short of the promise is the mean of the 48 evenings. Sources: ENGIE's 2025 release, simulated Massachusetts homes, 576 recorded offline runs. Counted: batteries, thermostats, water heaters and paused car charging.</p>
   </section>
 </main>
@@ -139,13 +153,13 @@
 <footer class="close">
   <div class="flock" aria-hidden="true"></div>
   <p class="vision rise">Like birds in a murmuration, each node makes a small move and the community moves as one.</p>
-  <a class="go big" data-demo href="../">Open live demo <i aria-hidden="true">→</i></a>
+  <a class="go big" data-demo href="../demo.html">Open live demo <i aria-hidden="true">→</i></a>
   <img class="mark" src="assets/murmur_wordmark.svg" alt="murmur" width="592" height="96">
   <p class="corner left">Agent network for community energy coordination</p>
   <a class="corner right" href="#top">Back to the top <i aria-hidden="true">↑</i></a>
 </footer>
 
 <template id="t-square"><i></i></template>
-<script src="pitch.js?v=3"></script>
+<script src="pitch.js?v=4"></script>
 </body>
 </html>

@@ -1,0 +1,97 @@
+/* The two pages behind the front page's tabs, Framework and Benchmark, in the same deck style (pitch.css holds the bar, the
+   sections, the columns, the figures and the diagram frames). Here: the head on the cover's ground, the label that heads a
+   section, and the benchmark's bars, points and table. Without the community agent is grey, with it is the deck's blue, a
+   shortfall is coral; a number stays in ink and a square beside it carries the colour. */
+:root { --coral: #FF7A45; --rule: #E3E3E6; }
+
+.head { padding: clamp(128px, 21vh, 200px) var(--side) clamp(52px, 9vh, 92px); }
+h1 { margin: 18px 0 0; max-width: 17em; font-size: clamp(34px, 5vw, 72px); line-height: 1.05; font-weight: 500; letter-spacing: -.03em; text-wrap: balance; }
+h1 span { display: block; color: var(--soft); }
+.head .sub { color: var(--ink); }
+main > section:first-child { border-top: 0; }
+h2.kick { margin: 0; max-width: none; letter-spacing: .1em; text-wrap: wrap; }
+h2.kick span { display: inline; margin-left: 14px; color: var(--soft); letter-spacing: .04em; text-transform: none; }
+.plate + .plate { margin-top: clamp(22px, 3vh, 36px); }
+.plate + .sub { margin-top: clamp(30px, 5vh, 52px); }
+
+/* three figures, each with its two lines */
+.figures.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.figures strong { display: block; color: var(--ink); font-weight: 600; }
+
+/* a square that carries a side's colour */
+.sw { flex: none; display: inline-block; width: 14px; height: 14px; border-radius: 3px; background: var(--c, var(--ink)); }
+[data-side="with"] { --c: var(--member); }
+[data-side="without"] { --c: var(--faint); }
+[data-side="short"] { --c: var(--coral); }
+.key { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 22px; color: var(--soft); }
+.key span { display: inline-flex; align-items: center; gap: 9px; }
+
+/* promised and delivered: a bar a side to one scale, the shortfall after it, and one hairline through both delivered ends */
+.pd { --track: 60%; position: relative; max-width: 1240px; margin-top: clamp(34px, 5vh, 60px); }
+.pd h3 { display: flex; align-items: center; gap: 12px; margin: 0; font-size: clamp(21px, 1.9vw, 27px); line-height: 1.16; font-weight: 600; }
+.pd-line { display: flex; align-items: center; margin-top: 14px; }
+.pd-track { flex: 0 0 var(--track); display: flex; gap: 2px; height: 24px; border-left: 1px solid var(--rule); }
+.pd-track i { display: block; height: 100%; border-radius: 0 4px 4px 0; }
+.pd-track .done { background: var(--c); }
+.pd-track .gap { background: var(--coral); }
+.pd-fig { flex: 1 1 0; display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 12px; padding-left: 26px; }
+.pd-fig b { font-size: clamp(34px, 4vw, 60px); line-height: 1; font-weight: 600; letter-spacing: -.03em; }
+.pd-fig span { grid-column: 2; margin-top: 6px; color: var(--soft); }
+.pd-note { margin-top: 10px; color: var(--soft); }
+.same { width: calc(var(--track) * var(--same, .89) - 14px); margin: 18px 0; text-align: right; font-weight: 600; }
+.pd::after { content: ""; position: absolute; left: calc(var(--track) * var(--same, .89)); top: 40px; bottom: 34px; width: 1px; background: var(--ink); }
+
+/* evening by evening: the points on their own white ground, the words of the one under the pointer in the room above them */
+.chart { position: relative; margin-top: 18px; padding: 14px 14px 6px; border: 1px solid var(--hair); border-radius: 14px; background: #FFFFFF; }
+.scroll { overflow-x: auto; }
+#plot { display: block; width: 100%; min-width: 720px; height: auto; }
+#plot .grid, #plot .month { stroke: var(--rule); stroke-width: 1; }
+#plot .month { stroke-dasharray: 2 4; }
+#plot .base { stroke: var(--faint); stroke-width: 1; }
+#plot .tick { font: 400 11px var(--mono); fill: var(--soft); }
+#plot .hit { fill: transparent; }
+#plot .join { stroke: var(--hair); stroke-width: 1.5; }
+#plot .dot { fill: var(--c); stroke: #FFFFFF; stroke-width: 2; }
+#plot .ev { outline: none; cursor: default; }
+#plot .ev:hover .hit, #plot .ev:focus .hit { fill: #0000000A; }
+#plot .ev:hover .join, #plot .ev:focus .join { stroke: var(--ink); }
+.tip { position: absolute; z-index: 2; top: 14px; transform: translateX(-50%); padding: 9px 13px 10px; border-radius: 10px; background: var(--ink); color: #FFFFFF;
+  font-size: 14px; line-height: 1.4; white-space: nowrap; pointer-events: none; }
+.tip b { display: block; font-weight: 600; }
+.rows { margin-top: 18px; }
+.rows summary { display: inline-block; cursor: pointer; font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.rows summary::before { content: "+ "; }
+.rows[open] summary::before { content: "− "; }
+.rows summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.rows table { margin-top: 16px; min-width: 760px; width: 100%; border-collapse: collapse; background: #FFFFFF; font-size: 15px; font-variant-numeric: tabular-nums; }
+.rows th, .rows td { padding: 7px 12px; border-bottom: 1px solid var(--rule); text-align: right; font-weight: 400; white-space: nowrap; }
+.rows thead th { font: 500 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--soft); border-bottom-color: var(--hair); }
+.rows th:first-child { text-align: left; }
+.rows thead th[colspan] { text-align: center; }
+
+/* the summary: two comparisons, each with its two bars and what they come to */
+.sum { margin-top: 20px; max-width: 1240px; }
+.sum-row { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr) minmax(0, 240px); align-items: center; gap: 24px; padding: 22px 0; border-top: 1px solid var(--rule); }
+.sum-row h3 { margin: 0; font-size: clamp(20px, 1.8vw, 26px); line-height: 1.16; font-weight: 600; }
+.sum-row small { display: block; margin-top: 4px; font-size: 16px; font-weight: 400; color: var(--soft); }
+.sum-bars { border-left: 1px solid var(--rule); }
+.sum-bars p { display: flex; align-items: center; gap: 12px; height: 22px; }
+.sum-bars p + p { margin-top: 2px; }
+.sum-bars i { flex: none; display: block; height: 20px; border-radius: 0 4px 4px 0; background: var(--c); }
+.sum-bars span { color: var(--soft); }
+.sum-bars b { font-weight: 700; }
+.sum-says { font-size: clamp(19px, 1.8vw, 26px); font-weight: 600; }
+
+@media (max-width: 980px) {
+  .figures.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sum-row { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+}
+@media (max-width: 680px) {
+  .head { padding-top: 150px; }
+  .figures.three { grid-template-columns: minmax(0, 1fr); }
+  .pd { --track: 100%; }
+  .pd-line { flex-wrap: wrap; }
+  .pd-fig { flex-basis: 100%; padding: 12px 0 0; }
+  .same { text-align: left; width: auto; }
+  .pd::after { display: none; }
+}

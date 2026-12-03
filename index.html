@@ -3,114 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Murmur live demo: the agent network, and one home as its owner sees it</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<title>Murmur: agent network for community energy coordination</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="ui/restyle.css?v=13">
-<link rel="stylesheet" href="ui/phone.css?v=13">
-<link rel="stylesheet" href="ui/narrow.css?v=5">
+<!-- The site's bare address. The front page is pitch/ and the live demo is demo.html: ui/front.js goes to one of the two at
+     once. With no scripts the page goes to the front page, and the two links below are there to follow by hand. -->
+<script src="ui/front.js?v=1"></script>
+<noscript><meta http-equiv="refresh" content="0; url=pitch/"></noscript>
 </head>
 <body>
-
-<!-- Left: the page itself, as built (Murmur_NG_Agent_Network_v6_Split_View.html, untouched), dressed by the script with the
-     deck's colours. It is held twice: as the recorded replay, and in its own Live mode, where it asks the live network.
-     Right, in the Live user view: one home's panel as its owner sees it, with no phone drawn around it. It has two views.
-     With a live network (the address in ?live=, or in live.json beside this page) the panel shows that home's rows of the
-     evening now playing, in step with the map. With none, the page says "recorded run" and the panel plays the one run it
-     carries: data/home71_run.json, copied from the home's decision log as the record door serves it. The words on this page
-     that are not from a run's rows are the labels.
-     Top: the logo, which leads to the front page (pitch/), the page's three views, and beside them the panel's two. Split view
-     and Data view are the recorded page's own, whole, switched by the page's own tabs. Live user opens first.
-     On a phone the three parts follow one another down one page: the network, the owner's view, the terminal. -->
-<header class="modes">
-  <a class="brand" href="pitch/"><img src="pitch/assets/murmur_wordmark.svg" alt="murmur: back to the front page" width="592" height="96"></a>
-  <div class="seg" id="modes" role="group" aria-label="The page shows">
-    <button type="button" data-mode="split" aria-pressed="false">Split view</button>
-    <button type="button" data-mode="data" aria-pressed="false">Data view</button>
-    <button type="button" data-mode="user" aria-pressed="true">Live user</button>
-  </div>
-  <div class="views"><div class="seg small" id="views" role="group" aria-label="The owner's panel shows">
-    <button type="button" data-view="home" aria-pressed="true">Owner’s view</button>
-    <button type="button" data-view="term" aria-pressed="false">Terminal</button>
-  </div></div>
-</header>
-
-<main class="stage">
-  <div class="left" id="left"><p class="sect">The agent network<span id="net-clock"></span></p><iframe class="page" id="page" title="The recorded page" src="Murmur_NG_Agent_Network_v6_Split_View.html?replay=1#split"></iframe><iframe class="page" id="live" title="The live page"></iframe></div>
-
-  <aside class="side" id="fit">
-    <div class="sheet" id="sheet">
-
-      <section class="view home" id="view-home">
-        <p class="sect">Owner’s view</p>
-        <header class="top"><b id="label">Home</b><span class="rec" id="rec"></span><span class="clock" id="clock"></span><span class="pill" id="pill">Sale tonight</span></header>
-        <div class="scroll" id="scroll">
-          <p class="lab">CONNECTED</p>
-          <div class="panel">
-            <div class="link">
-              <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div>
-              <div><b>Calendar</b><span>Shares busy and free times only. Titles and names never leave it.</span></div>
-              <span class="ok">connected</span>
-            </div>
-            <div class="read"><i id="cal-when"></i><span id="cal-what"></span></div>
-          </div>
-          <div class="also"><div><span id="dev-count"></span><span class="ok">connected</span></div><div>Meter<span class="ok">connected</span></div></div>
-          <p class="lab">WHAT YOUR HOME KNOWS</p>
-          <div class="panel knows" id="knows"></div>
-          <p class="src" id="knows-src"></p>
-          <p class="lab conv">CONVERSATION</p>
-          <div class="talk" id="talk"></div>
-        </div>
-        <footer class="dock">
-          <!-- What can be started: the owner's note and the six grid events. Live, a tile of the six sends a viewer's tap to the
-               network and the note is the network's own to send; with no network the note plays the recorded run. -->
-          <div class="start" id="start">
-            <p class="lab">CHOOSE WHAT HAPPENS</p>
-            <button type="button" class="pick" id="pick-note"><span id="pick-lab">Your note · plays the recorded run</span><b id="pick-text"></b><i id="pick-go">Send</i></button>
-            <p class="lab" id="grid-lab">ON THE GRID · LIVE NETWORK ONLY</p>
-            <div class="picks" id="picks"></div>
-            <p class="why" id="why" hidden></p>
-          </div>
-          <div class="bar"><button type="button" class="more" id="more" aria-expanded="true" aria-controls="start">Scenarios</button></div>
-          <form class="composer" id="composer"><input id="note" type="text" maxlength="200" placeholder="Write a note to your home…" autocomplete="off" aria-label="A note to your home"><button type="submit" class="send" aria-label="Send the note">↑</button></form>
-          <p class="meta" id="meta"></p>
-        </footer>
-      </section>
-
-      <section class="view term" id="view-term" hidden>
-        <p class="sect">Terminal</p>
-        <header class="top"><b id="node">node</b><span class="clock" id="clock-term"></span><span class="pill" id="pill-term">record</span></header>
-        <div class="lines" id="lines"></div>
-        <footer class="dock">
-          <div class="cmds" id="cmds"></div>
-          <form class="prompt" id="prompt"><i id="prompt-node">node ▸</i><input id="cmd" type="text" maxlength="220" placeholder="note …" autocomplete="off" spellcheck="false" aria-label="A command for the home"><button type="submit">Run</button></form>
-          <p class="meta" id="meta-term"></p>
-        </footer>
-      </section>
-
-    </div>
-  </aside>
-</main>
-
-<template id="t-know"><div><span></span><b></b></div></template>
-<template id="t-day"><p class="day"></p></template>
-<template id="t-me"><div class="msg" data-by="me"></div></template>
-<template id="t-path"><div class="path"><p class="path-h">Through your home</p><ol></ol></div></template>
-<template id="t-hop"><li><b></b><p></p><code></code><i></i></li></template>
-<template id="t-home"><div class="msg" data-by="home"><p></p>
-  <div class="kept"><span>Read as</span><b data-f="wish"></b></div><div class="kept"><span>Holds</span><b data-f="holds"></b></div><div class="kept"><span>Tonight’s sale</span><b data-f="sale"></b></div>
-  <span class="tag">one of six things a note can ask</span></div></template>
-<template id="t-told"><div class="msg" data-by="told"><p></p><span class="tag">from your home</span></div></template>
-<template id="t-line"><div class="line-box"><p class="lab">TONIGHT</p><div class="panel line"></div></div></template>
-<template id="t-ev"><div class="ev"><i></i><p></p></div></template>
-<template id="t-grid"><div class="grid-ev"><i></i><p></p></div></template>
-<template id="t-pick"><button type="button"><b></b><em></em></button></template>
-<template id="t-row"><section class="row"><h4><b></b><i></i></h4></section></template>
-<template id="t-rl"><p><i></i><span></span></p></template>
-
-<script src="ui/restyle.js?v=16"></script>
-<script src="ui/run_lines.js?v=6"></script>
-<script src="ui/phone.js?v=15"></script>
-<script src="ui/follow.js?v=1"></script>
+<p><a href="pitch/">Murmur: the front page</a></p>
+<p><a href="demo.html">Murmur: the live demo</a></p>
 </body>
 </html>

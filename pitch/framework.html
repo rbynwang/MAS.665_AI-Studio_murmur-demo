@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murmur framework: three tiers of agents act as one system</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="pitch.css?v=8">
+<link rel="stylesheet" href="pages.css?v=2">
+</head>
+<body>
+
+<!-- The framework page: the deck's own diagrams, tier by tier, each exported whole from the slides file as a vector image
+     (assets/diagrams). The sentences are the front page's and the deck's; a figure's caption names its slide. The bar is the
+     front page's, with this page's tab marked. -->
+<nav class="pill" aria-label="Murmur">
+  <a class="home" href="index.html"><img src="assets/murmur_wordmark.svg" alt="murmur, the front page" width="592" height="96"></a>
+  <ul class="tabs">
+    <li><a href="index.html#how">How it works</a></li>
+    <li><a href="framework.html" aria-current="page">Framework</a></li>
+    <li><a href="benchmark.html">Benchmark</a></li>
+  </ul>
+  <a class="go" data-demo href="../demo.html">Open live demo</a>
+</nav>
+
+<header class="head">
+  <p class="kick">Framework</p>
+  <h1>Three tiers of agents act as one system.</h1>
+  <p class="sub">Every message between them is signed, and travels through NANDA Town.</p>
+</header>
+
+<main>
+  <section id="tiers">
+    <p class="kick">The three tiers</p>
+    <h2 class="rise">Murmur links three tiers of agents, each with its own owner.</h2>
+    <figure class="plate rise">
+      <a href="assets/diagrams/tiers.svg"><img src="assets/diagrams/tiers.svg" width="1920" height="1080"
+        alt="Aggregator: Reading cleaner (ML), Sharing-out (code), Request agent (AI), Referee (code and AI), Settlement (code). Below it, NANDA Town. Below that, Community coordinator: Community forecast (ML), Coordinator agent (AI), Day-ahead clearing (code), Gap filling (code), Verifier and split (code), which leads back up to Settlement. Below, two kinds of node. Homes: Homeowner, Home devices, and on the node Agent, Code and guard, Local history, Forecasts. Large buildings: Devices, Facility manager, and on the node Code and guard, Agent, Forecast, Local history."></a>
+      <figcaption>The tiers and their parts. Deck, slide 4.</figcaption>
+    </figure>
+    <ol class="cols three">
+      <li class="rise" data-role="buyers">
+        <p class="lab">01 · Buyers</p>
+        <h3>An aggregator and its buyers</h3>
+        <p>A utility, a grid operator or an aggregator orders a cut in the evening peak, and pays for what the meters show.</p>
+      </li>
+      <li class="rise" data-role="community">
+        <p class="lab">02 · Community</p>
+        <h3>A community coordinator</h3>
+        <p>Gathers its members' offers into one promise, fills the gap when a member falls short, and checks every signed meter reading.</p>
+      </li>
+      <li class="rise" data-role="members">
+        <p class="lab">03 · Members</p>
+        <h3>An agent in every home and building</h3>
+        <p>Offers to draw less power in an evening window, and acts only inside its owner's limits.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="band" id="town">
+    <p class="kick">NANDA Town</p>
+    <h2 class="rise">Every message between them is signed, and travels through NANDA Town.</h2>
+    <figure class="plate rise">
+      <a href="assets/diagrams/nanda_town.svg"><img src="assets/diagrams/nanda_town.svg" width="1920" height="1080" loading="lazy"
+        alt="NANDA Town joins four agents: the Utility agent, the Home agents, the Coordinator agent and the Building agent. In the middle, a note says how the messages travel and on which computers."></a>
+      <figcaption>The four kinds of agent on NANDA Town. Deck, slide 5.</figcaption>
+    </figure>
+  </section>
+
+  <section id="coordinator">
+    <p class="kick">02 · Community coordinator</p>
+    <h2 class="rise">Gathers its members' offers into one promise, fills the gap when a member falls short, and checks every signed meter reading.</h2>
+    <figure class="plate rise">
+      <a href="assets/diagrams/coordinator.svg"><img src="assets/diagrams/coordinator.svg" width="1920" height="1080" loading="lazy"
+        alt="Community coordinator, in order. Community forecast (ML): tomorrow's demand, trained model. Coordinator agent (AI): sets the margin, explains each call. Day-ahead clearing (code): shares out tomorrow, rebound guard. Gap filling (code): every 5 minutes, moves the gap. Verifier and split (code): re-checks readings, pays by delivery."></a>
+      <figcaption>Inside the community coordinator. Deck, slide 6.</figcaption>
+    </figure>
+  </section>
+
+  <section class="band" id="members">
+    <p class="kick">03 · Members</p>
+    <h2 class="rise">An agent in every home and building.
+      <span>It offers to draw less power in an evening window, and acts only inside its owner's limits.</span></h2>
+    <figure class="plate rise">
+      <a href="assets/diagrams/home.svg"><img src="assets/diagrams/home.svg" width="1920" height="1080" loading="lazy"
+        alt="A home. The Homeowner (person) and the Home devices (hardware) are outside the node. On the node: the Agent part, with the Home agent (AI), the question Take part? and the outcome Sits out; the Code and guard part, with the Controller (code), the Safety guard (code) and Sellable power (code); Local history, with the Context server (code), Context sources (data) and the Local store (data); and Forecasts (ML). Amounts only go to the Community coordinator. A link leads from the node to a box marked edge hardware."></a>
+      <figcaption>Inside a home's node. Deck, slide 9.</figcaption>
+    </figure>
+    <figure class="plate rise">
+      <a href="assets/diagrams/building.svg"><img src="assets/diagrams/building.svg" width="1920" height="1080" loading="lazy"
+        alt="A large building. The Facility manager (person), the Building system (hardware) and the Devices (hardware) are outside the node. On the node: the Agent part, with the Building agent (AI), the question Take part? and the outcome Sits out; the Code and guard part, with the Controller (code), the Safety guard (code) and Sellable power (code); Local history, with the Context server (code), Context sources (data) and the Local store (data); and the Forecast (code). Amounts only go to the Community coordinator. A link leads from the node to a box marked edge hardware."></a>
+      <figcaption>Inside a large building's node. Deck, slide 15.</figcaption>
+    </figure>
+    <p class="sub rise">Every device call is checked against the owner's limits before a sealed command reaches a driver.</p>
+  </section>
+
+  <section id="network">
+    <p class="kick">The whole network</p>
+    <h2 class="rise">Every part on one page.</h2>
+    <figure class="plate rise">
+      <a href="assets/diagrams/network.svg"><img src="assets/diagrams/network.svg" width="1920" height="1080" loading="lazy"
+        alt="The whole network on one page: the Aggregator (ENGIE) with Sharing-out, Request agent, Settlement, Reading cleaner, NANDA Town and Referee; the Community agent with Community forecast, Promise and cover, Shared battery, Gap filling, Day-ahead clearing, and Verify and report; Homes and Large buildings, each with its local store, context sources, context server, forecasts, sellable power, agent, controller, safety guard, devices and person; and the AI model they share. Each part has a short note beside it."></a>
+      <figcaption>Every part, with a note beside each. Deck, slide 21. Open the picture to read it at full size.</figcaption>
+    </figure>
+    <a class="more rise" href="benchmark.html">The benchmark, evening by evening <i aria-hidden="true">→</i></a>
+  </section>
+</main>
+
+<script src="pitch.js?v=4"></script>
+</body>
+</html>
