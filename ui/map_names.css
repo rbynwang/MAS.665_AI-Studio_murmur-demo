@@ -1,0 +1,8 @@
+/* The map by names only: the grey explanation under a name is put away, in every view and at every size, so the names read
+   from a distance. Three kinds of text go: the line under a box's name (.sb), the words after the bold name in a dashed box
+   (.ins), and the paragraph under each of the two single sites (.pn). The first two are the page's own tight forms, which it
+   takes by itself in a small window; the page also leaves a site's paragraph out when it would run under NANDA Town's band.
+   What stays: every name, a box's kind (ML, CODE, AI, HARDWARE) and the groups' labels. */
+.map .blk .sb, .map .pn { display: none !important; }
+.map .ins { font-size: 0 !important; line-height: 0 !important; padding-top: 2px !important; padding-bottom: 2px !important; }
+.map .ins b { font: 600 var(--fs-small)/1.25 var(--body) !important; }

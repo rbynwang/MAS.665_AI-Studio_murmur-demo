@@ -1,0 +1,6 @@
+/* The frame's own rules for the page inside it, not part of the recolour. The frame's three pills stand in for the page's tabs
+   and its theme button (the frame is always in the deck's colours), so those are put away in both frames. In the live page the
+   count of moments in the bar ("1 of 2") is put away too: the frame shows the run's time instead, in the owner's panel, and
+   the recorded page keeps its own count of the 38 steps. Nothing else of the page is hidden. */
+#b-theme, #tab-split, #tab-data, #tab-live { display: none !important; }
+#app.lv #pos { visibility: hidden !important; }

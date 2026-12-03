@@ -1,0 +1,26 @@
+/* The live page on a phone (760 px or narrower), inside the frame. By itself the page puts its map away below 1,180 px and
+   scrolls its step panel inside a fixed screen. Here the map is shown, laid out by the page's own grids at the phone's width,
+   and the page is as tall as what it holds, so the frame around it scrolls as one page: the bar with the clock, the timeline
+   and Auto first, then the map, then the step on screen, with its terminal lines whole. Nothing in it scrolls by itself, so
+   a finger that starts on it moves the frame's page. The strip of chips that stands in for the map, and the button that
+   shows a code for a phone, are put away. Every box, name and line is the page's own. */
+@media (max-width: 760px) {
+  html, body { height: auto !important; overflow: hidden !important; }
+  #app { display: flex !important; flex-direction: column; height: auto !important; min-height: 0 !important; overflow: visible !important; }
+  #bar { order: -1; }
+  .split { display: block !important; height: auto !important; overflow: visible !important; }
+  .map { display: block !important; height: auto !important; max-height: none !important; overflow: visible !important; }
+  .strip, .lv-qrb { display: none !important; }
+  #panel { display: block !important; height: auto !important; overflow: visible !important; }
+  .layer { overflow: visible !important; }
+  .term { height: auto !important; max-height: none !important; }
+  .term .tb { overflow: visible !important; max-height: none !important; }
+
+  /* the map at a phone's width. The sentence over the community takes the lines it needs, the community agent's six boxes
+     and the return path's four stand two to a row so no name is broken, and a line runs behind a box that is not lit, as it
+     does in the page's own stacked form of the whole network */
+  .fan3 { height: auto !important; padding-bottom: 16px; }
+  .map .band.co, .map .band.ret { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .map .wires { z-index: 0 !important; }
+  .map .blk.off, .map.live .blk:not(.on) { background: var(--paper) !important; }
+}

@@ -1,0 +1,41 @@
+/* The live page in the deck's colours and type: this sheet is the whole recolour. It changes only the page's own colour and
+   font variables, so every box, line and label keeps its place and size.
+   The deck's roles (slide "One evening, five signed steps, one kept promise."): the buyers' side is black, the members are
+   blue, the community is violet on lilac, and what the meters settle is green on lime. Orange, from the deck's cover, marks
+   the small model and a live event. The selector is tripled so it also wins over the page's dark theme. */
+:root:root:root {
+  --paper: #FFFFFF; --sheet: #FFFFFF; --panel: #EDEDEF; --tint: #F3F3F5;
+  --ink: #000000; --muted: #55555C; --faint: #6A6A70; --hair: #C9C9CE; --rule: #8C8C90;
+  --tm-bg: #F3F3F5; --tm-edge: #DCDCE0; --tm-ink: #55555C; --tm-dim: #6A6A70; --tm-star: #000000; --tm-val: #2F6B00; --tm-hl: #EDEDEF;
+  --c1: #000000;            /* the aggregator, the utility and the buyers */
+  --c2: #5A22C4;            /* the community */
+  --c3: #55555C;            /* the town that carries the envelopes */
+  --c4h: #0044FF; --c4b: #0044FF; --c5: #0044FF; --c6: #0044FF;      /* the members: agents, their code and their devices */
+  --c7: #18181A;            /* the people */
+  --c8: #55555C; --c9: #55555C;                                     /* the two single sites */
+  --cr: #2F6B00;            /* the return path */
+  --model: #F65009; --fail: #C01F2E;
+  --chg: #C2FF01; --chg-ink: #2C5200; --chg-edge: #B4EB00;
+  --barbg: #111113; --barink: #FFFFFF; --bardim: #B4B4B8; --shadow: #00000033; --white: #FFFFFF;
+  --term: #111113; --term-bar: #18181A; --term-ink: #F3F3F5; --term-dim: #8C8C90; --term-time: #8C8C90; --term-hair: #2A2A2E; --term-now: #FFFFFF;
+  --k1: #FFFFFF; --k2: #DCB8FF; --k3: #B4B4B8; --k4h: #8FA8FF; --k4b: #8FA8FF; --k5: #8FA8FF; --k6: #8FA8FF; --k7: #FFFFFF;
+  --k8: #B4B4B8; --k9: #B4B4B8; --kr: #C2FF01; --k-model: #FF9160; --k-fail: #FF8080;
+  --ke: #000000; --ks: #0044FF; --km: #5A22C4; --ko: #F65009;
+  --disp: Cabin, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body: Cabin, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+:root:root:root #app.lv { --lu: #0044FF; --lo: #5A22C4; --ld: #C01F2E; --lpk: #F65009; }
+
+/* the slide's boxes: a pale outline in the box's own colour, and a full strip on the return path, which is the slide's lime.
+   A frame's tint stays see-through, as the page's own is: the lines between the boxes are drawn under the frames. */
+:root:root:root .part { border-color: color-mix(in srgb, var(--h) 34%, #FFFFFF); background: color-mix(in srgb, var(--h) 4%, transparent); }
+:root:root:root .band.ret { border-color: var(--chg-edge); }
+:root:root:root .band.ret .blk::before { background: var(--chg); opacity: 1; }
+
+/* the slide's header bars: each group's name is a filled tag in its own colour, as "1 ASK", "3 PROMISE" and "5 SETTLE" are */
+:root:root:root .band > .lg, :root:root:root .part.pcom > .lg { padding: 1px 9px 2px; border-radius: 4px; top: -.86em; }
+:root:root:root .lg.c1 { background: #000000; color: #FFFFFF; }
+:root:root:root .lg.c2 { background: #DCB8FF; color: #3A1480; }
+:root:root:root .part.pcom > .lg i { color: #3A1480; }
+:root:root:root .lg.cr { background: #C2FF01; color: #2C5200; }

@@ -1,0 +1,141 @@
+/* What is on the phone's glass, in the owner's panel's two views. The owner's view is the presentation's first phone
+   of the deck: what the home is connected to, what it knows, the conversation, and at the foot what can be started.
+   The terminal is the same record, printed row by row, on the deck's black. */
+.pill[data-tone="done"] { background: #18181A; color: #FFFFFF; }
+.scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0 16px 10px; scrollbar-width: none; scroll-behavior: smooth; }
+.scroll::-webkit-scrollbar { display: none; }
+
+/* connected, and what the home knows */
+.link { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 13px 16px; }
+.link .ic { width: 44px; height: 44px; border-radius: 13px; background: #E3EAFF; display: grid; place-items: center; }
+.link .ic svg { width: 24px; height: 24px; stroke: #0044FF; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.link b { display: block; font-size: 17px; font-weight: 700; }
+.link span { display: block; font-size: 13.5px; color: #6A6A70; line-height: 1.32; }
+.ok { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: #0044FF; white-space: nowrap; }
+.ok::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #0044FF; }
+.read { margin: 0 16px; padding: 11px 0 14px; border-top: 1px solid #ECECEF; font-size: 14.5px; }
+.read i { display: block; margin-bottom: 2px; font: 12.5px/1.3 "JetBrains Mono", ui-monospace, Menlo, monospace; font-style: normal; color: #8C8C90; }
+.also { display: flex; gap: 8px; margin-top: 8px; }
+.also div { flex: 1; padding: 10px 14px; border-radius: 16px; background: #FFFFFF; font-size: 14.5px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+.knows { padding: 4px 16px; }
+.knows div { display: flex; justify-content: space-between; gap: 14px; padding: 10px 0; border-top: 1px solid #ECECEF; font-size: 15px; }
+.knows div:first-child { border-top: 0; }
+.knows span { color: #6A6A70; }
+.knows b { font-weight: 600; text-align: right; }
+.knows .tag { display: block; width: fit-content; margin: 4px 0 0 auto; padding: 2px 9px 3px; border-radius: 999px; background: #C2FF01; font: 700 12px/1.4 Cabin, sans-serif; font-style: normal; color: #2C5200; }
+.knows div[data-kept] b { color: #0044FF; }
+.src { margin: 6px 8px 0; font: 12px/1.3 "JetBrains Mono", ui-monospace, Menlo, monospace; color: #8C8C90; }
+
+/* the conversation */
+.lab.conv:has(+ .talk:empty) { display: none; }
+.day { margin: 14px 0 8px; text-align: center; font: 12.5px/1.3 "JetBrains Mono", ui-monospace, Menlo, monospace; color: #8C8C90; }
+.msg { width: fit-content; max-width: 88%; margin-top: 8px; padding: 11px 15px 12px; border-radius: 20px; background: #FFFFFF; font-size: 15.5px; line-height: 1.36; }
+.msg[data-by="me"] { margin-left: auto; background: #18181A; color: #FFFFFF; border-bottom-right-radius: 7px; }
+.msg[data-by="home"] { border-bottom-left-radius: 7px; }
+.msg[data-by="told"] { background: #0044FF; color: #FFFFFF; border-bottom-left-radius: 7px; }
+.msg .tag { display: inline-block; margin-top: 8px; padding: 2px 9px 3px; border-radius: 999px; background: #E3EAFF; font-size: 12px; font-weight: 700; color: #0044FF; }
+.msg[data-by="told"] .tag { background: #FFFFFF2E; color: #FFFFFF; }
+.msg .kept { display: flex; justify-content: space-between; gap: 12px; margin-top: 9px; padding-top: 8px; border-top: 1px solid #ECECEF; font-size: 13.5px; }
+.msg .kept span { color: #6A6A70; }
+.msg .kept b { font-weight: 700; text-align: right; }
+
+/* a note's way through the home: each stop names the row of the record it is read from */
+.path { margin-top: 10px; padding: 12px 14px 6px; border-radius: 20px; background: #FFFFFF; }
+.path-h { font: 700 12px/1.4 Cabin, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #F65009; }
+.path ol { list-style: none; counter-reset: hop; }
+.path li { position: relative; counter-increment: hop; padding: 10px 0 11px 34px; border-top: 1px solid #ECECEF; }
+.path li:first-child { border-top: 0; }
+.path li::before { content: counter(hop); position: absolute; left: 0; top: 11px; width: 22px; height: 22px; border-radius: 50%; background: #18181A; color: #FFFFFF; font: 700 12.5px/22px Cabin, sans-serif; text-align: center; }
+.path li b { display: block; font-size: 15px; font-weight: 700; }
+.path li p { margin-top: 2px; font-size: 13.5px; line-height: 1.34; color: #55555C; }
+.path li code { display: block; width: fit-content; max-width: 100%; margin-top: 6px; padding: 4px 9px 5px; border-radius: 8px; background: #F3F3F5; font: 500 12px/1.4 "JetBrains Mono", ui-monospace, Menlo, monospace; color: #18181A; overflow-wrap: anywhere; }
+.path li i { display: block; margin-top: 5px; font: 11.5px/1.35 "JetBrains Mono", ui-monospace, Menlo, monospace; font-style: normal; color: #8C8C90; overflow-wrap: anywhere; }
+
+/* a grid event this viewer sent or voted for: the live page's own orange for an event */
+.grid-ev { width: fit-content; max-width: 92%; margin: 12px auto 0; padding: 8px 16px 9px; border: 1.5px solid #F65009; border-radius: 16px; background: #FFFFFF; text-align: center; }
+.grid-ev i { display: block; font: 12px/1.35 "JetBrains Mono", ui-monospace, Menlo, monospace; font-style: normal; color: #C23C00; }
+.grid-ev p { margin-top: 1px; font-size: 15px; font-weight: 600; line-height: 1.3; }
+
+/* tonight, in order */
+.line { padding: 6px 16px 10px; }
+.line .ev { position: relative; display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 0 12px; padding: 9px 0 9px 18px; }
+.line .ev::before { content: ""; position: absolute; left: 4px; top: 0; bottom: 0; width: 2px; background: #E3E3E6; }
+.line .ev:first-child::before { top: 16px; }
+.line .ev:last-child::before { bottom: calc(100% - 16px); }
+.line .ev::after { content: ""; position: absolute; left: 0; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: #B4B4B8; box-shadow: 0 0 0 3px #FFFFFF; }
+.line .ev[data-kind="opening"]::after { background: #0044FF; }
+.line i { font: 12.5px/1.6 "JetBrains Mono", ui-monospace, Menlo, monospace; font-style: normal; color: #8C8C90; white-space: nowrap; }
+.line p { font-size: 14px; line-height: 1.34; }
+
+/* the foot of the owner's view: what can be started, then the box to write in.
+   What can be started is large tiles or, made small by "Scenarios", a chip for the note and six for the grid, which leave
+   the glass to the conversation. Live, both can be used at any time and are never switched off; the recorded run makes
+   them small, and switches the foot off, while it plays. */
+.dock { flex: 0 0 auto; padding: 4px 14px 20px; }
+.start .lab { margin: 10px 8px 7px; }
+.pick { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 5px 14px; width: 100%; padding: 14px 14px 15px 18px; border-radius: 20px; background: #18181A; color: #FFFFFF; text-align: left; }
+.pick span { grid-column: 1 / -1; font: 700 11.5px/1.3 Cabin, sans-serif; letter-spacing: .09em; text-transform: uppercase; color: #C2FF01; }
+.pick b { font: 600 19px/1.24 Cabin, sans-serif; }
+.pick i { padding: 9px 18px 10px; border-radius: 999px; background: #C2FF01; color: #2C5200; font: 700 14.5px/1 Cabin, sans-serif; font-style: normal; }
+.picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.picks button { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 5px; min-height: 60px; padding: 10px 14px 11px; border-radius: 16px; background: #FFFFFF; text-align: left; }
+.picks b { font: 600 15.5px/1.22 Cabin, sans-serif; }
+.picks em { padding: 1px 9px 2px; border-radius: 999px; background: #E3EAFF; font: 700 12px/1.4 Cabin, sans-serif; font-style: normal; color: #0044FF; }
+.picks em:empty { display: none; }
+.why { margin-top: 8px; padding: 10px 14px 11px; border-radius: 14px; background: #FFE6DA; font-size: 14.5px; line-height: 1.34; color: #8A2A00; }
+.why[data-tone="ok"] { background: #E3EAFF; color: #002A9E; }
+.start[data-small="1"] .lab:first-child, .start[data-small="1"] .pick span, .start[data-small="1"] .pick i, .start[data-small="1"] .picks em { display: none; }
+.start[data-small="1"] .pick { display: block; width: fit-content; max-width: 100%; padding: 8px 15px 9px; border-radius: 999px; background: #E3EAFF; color: #0044FF; }
+.start[data-small="1"] .pick b { font: 600 14.5px/1.25 Cabin, sans-serif; }
+.start[data-small="1"] .picks { display: flex; flex-wrap: wrap; gap: 6px; }
+.start[data-small="1"] .picks button { min-height: 0; padding: 6px 12px 7px; border-radius: 999px; }
+.start[data-small="1"] .picks b { font: 600 13px/1.25 Cabin, sans-serif; }
+.bar { display: flex; justify-content: flex-end; }
+.more::after { content: " ▾"; }
+.more[aria-expanded="true"]::after { content: " ▴"; }
+.more { margin-top: 6px; padding: 6px 14px 7px; border-radius: 999px; background: #E3EAFF; font: 700 13.5px/1.2 Cabin, sans-serif; color: #0044FF; }
+.composer { display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 8px 8px 8px 18px; border-radius: 999px; background: #FFFFFF; min-height: 52px; }
+.composer input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: 400 15.5px/1.3 Cabin, sans-serif; color: #18181A; }
+.composer input::placeholder { color: #6A6A70; }
+.send { flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; background: #E9E9EC; color: #6A6A70; font-size: 18px; font-weight: 700; }
+.composer:has(input:not(:placeholder-shown)) .send { background: #0044FF; color: #FFFFFF; }
+.dock button:disabled, .dock input:disabled { opacity: .45; cursor: default; }
+.dock button:focus-visible, .composer:focus-within, .prompt:focus-within { outline: 2px solid #0044FF; outline-offset: 2px; }
+/* said when something went wrong (a note this record cannot play, a network that does not answer), or, in blue, as an answer */
+.meta { margin: 8px 10px 0; font: 600 13.5px/1.35 Cabin, sans-serif; color: #C23C00; }
+.meta[data-tone="ok"] { color: #0044FF; }
+.meta:empty { display: none; }
+
+/* the terminal: the record's rows, whole */
+.view.term { background: #111113; color: #F3F3F5; }
+.term .top b { font: 500 20px/1.1 "JetBrains Mono", ui-monospace, Menlo, monospace; letter-spacing: 0; }
+.term .top .clock { color: #A8A8AE; }
+.term .pill { background: #C2FF01; color: #2C5200; }
+.lines { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 4px 18px 12px; font: 400 12px/1.5 "JetBrains Mono", ui-monospace, Menlo, monospace; scrollbar-width: none; }
+.lines::-webkit-scrollbar { display: none; }
+.row { margin-top: 9px; }
+.row h4 { display: flex; justify-content: space-between; gap: 10px; font: inherit; color: #77777E; }
+.row h4 b { font-weight: 500; color: #FFFFFF; }
+.row h4 i { font-style: normal; }
+.row[data-kind="step"], .row[data-kind="new_run"], .row[data-kind="started"] { margin-top: 5px; }
+.row[data-kind="step"] h4 b, .row[data-kind="new_run"] h4 b { color: #A8A8AE; }
+.row[data-kind="model"] h4 b { color: #FF9160; }
+.row[data-kind="act"] h4 b, .row[data-kind="told"] h4 b { color: #C2FF01; }
+.row p { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 8px; color: #D6D6DC; overflow-wrap: anywhere; }
+.row p i { font-style: normal; color: #77777E; }
+.row p[data-k="ok"] span { color: #C2FF01; }
+.row p[data-k="code"] span { white-space: pre-wrap; color: #FFFFFF; }
+.row p[data-k="code"] i { text-align: right; color: #55555C; }
+.row p[data-k="fn"] span { color: #FF9160; }
+.term .dock { border-top: 1px solid #2A2A2E; background: #18181A; padding-top: 10px; }
+.cmds { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.cmds::-webkit-scrollbar { display: none; }
+.cmds button { flex: 0 0 auto; padding: 6px 10px 7px; border: 1px solid #3A3A40; border-radius: 8px; font: 400 12px/1.2 "JetBrains Mono", ui-monospace, Menlo, monospace; color: #F3F3F5; white-space: nowrap; }
+.cmds button:first-child { border-color: #C2FF01; color: #C2FF01; }
+.prompt { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 8px 8px 8px 14px; border-radius: 12px; background: #111113; min-height: 50px; font: 400 13px/1.3 "JetBrains Mono", ui-monospace, Menlo, monospace; }
+.prompt i { flex: 0 0 auto; font-style: normal; color: #A8A8AE; }
+.prompt input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; color: #FFFFFF; }
+.prompt input::placeholder { color: #77777E; }
+.prompt button { flex: 0 0 auto; padding: 8px 16px 9px; border-radius: 8px; background: #C2FF01; color: #2C5200; font: 700 13.5px/1 Cabin, sans-serif; }
+.term .meta { font: 400 12px/1.4 "JetBrains Mono", ui-monospace, Menlo, monospace; color: #FF9160; }
+.term .meta[data-tone="ok"] { color: #C2FF01; }

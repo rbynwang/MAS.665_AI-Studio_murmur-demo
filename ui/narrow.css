@@ -1,0 +1,46 @@
+/* A phone (760 px or narrower). The three parts follow one another down one page: the agent network, the owner's view, the
+   terminal. Nothing is scaled, and one finger scrolls the whole page: the frame's script makes the live page as tall as what
+   it holds (restyle.js), and the live page lays its map out for the phone's width (page_narrow.css). The panel's two views are
+   both shown, each under its own title, so their switch is put away. In the owner's view what can be started comes before the
+   conversation, which grows downward. The terminal, last, is the one box that scrolls by itself: a window on the rows, which
+   printed whole run to some fifteen screens.
+   No phone is drawn on a phone: the reader's own is the shell. */
+@media (max-width: 760px) {
+  .modes { position: sticky; top: 0; z-index: 5; flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 12px; background: #FFFFFF; }
+  .brand img { width: 84px; }
+  .seg button { padding: 8px 11px 9px; font-size: 13.5px; }
+  .views { display: none; }
+  .sect { display: block; padding: 18px 16px 8px; font: 700 12px/1.4 Cabin, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #55555C; }
+  .left > .sect { display: none; padding-top: 14px; }
+  #net-clock { float: right; font: 600 13px/1.3 "JetBrains Mono", ui-monospace, Menlo, monospace; letter-spacing: 0; color: #18181A; }
+
+  /* the network: the recorded page keeps its own phone layout, a screen high; the live page is whole, as tall as it is */
+  .left { height: calc(100svh - 52px); }
+  body[data-mode="user"] .left { height: 86svh; }
+  body[data-mode="user"][data-feed="live"] .left { height: auto; overflow: visible; }
+  body[data-mode="user"][data-feed="live"] .left > .sect { display: block; }
+  body[data-mode="user"][data-feed="live"] #live { position: static; width: 100%; height: 1400px; transform: none; }
+  body[data-mode="user"][data-feed="live"] #page { display: none; }
+
+  /* the owner's panel: both views, in the page's own flow */
+  .side { height: auto; overflow: visible; border-top: 0; background: #F3F3F5; }
+  .sheet { position: static; width: auto; height: auto; margin: 0; border-radius: 0; background: none; transform: none; }
+  .sheet::after { content: none; }
+  .view { position: static; border-radius: 0; overflow: visible; }
+  .side .sheet .view[hidden] { display: flex !important; }
+  .top { height: auto; min-height: 48px; margin-top: 0; flex-wrap: wrap; padding: 6px 16px; gap: 6px 8px; }
+  .top b { font-size: 21px; white-space: nowrap; }
+  .pill { padding: 4px 10px 5px; font-size: 12.5px; }
+  .scroll { display: contents; }
+  .scroll > * { margin-left: 16px; margin-right: 16px; }
+  .scroll > .lab, .scroll > .src { margin-left: 24px; margin-right: 24px; }
+  .view.home .dock { order: 1; padding: 10px 14px 4px; }
+  .lab.conv, .talk { order: 2; }
+  .talk { padding-bottom: 28px; }
+  .bar { display: none; }
+  .picks button { min-height: 64px; }
+
+  .view.term > .sect { color: #A8A8AE; }
+  .lines { flex: none; height: 70svh; }
+  .term .dock { padding-bottom: 28px; }
+}
