@@ -1,0 +1,17 @@
+/* Into the page itself, in both frames, and in force only while the page's root carries data-phone: a phone in the Live user
+   view (restyle.js). The page is then laid out 1180 wide, map and step panel half each, and shown one half at a time, each
+   half as wide as the phone, so everything in it is seen at well under its drawn size. These rules draw the words larger to
+   make up for that, give the map's edges and its two site columns to the community's column so that no name there breaks
+   inside a word, give the left half the buttons and the right half the timeline, make the buttons large enough for a
+   finger, and let a finger that reaches the end of a box that scrolls go on to scroll the screens. */
+html[data-phone] { --fs-small: 15px; --fs-name: 16.5px; }
+html[data-phone] .map { --fs-name: 15px; }
+html[data-phone] .panel { --fs-small: 15px; --fs-kv: 14.5px; --fs-kvh: 15px; --fs-term: 14px; --fs-st: 12.5px; }
+html[data-phone] .map { padding-left: 8px; padding-right: 8px; }
+html[data-phone] .parts3 { grid-template-columns: minmax(0, 1fr) 92px 92px; gap: 6px; }
+html[data-phone] .band.co .blk { padding-left: 8px; padding-right: 4px; }
+html[data-phone] .bar { grid-template-columns: 590px 590px; gap: 0; padding: 9px 0; }
+html[data-phone] .ctl { justify-content: center; gap: 12px; }
+html[data-phone] .pb { margin-left: 0; padding: 13px 22px; font-size: 19px; }
+html[data-phone] .lv-tl { margin: 0 14px; }
+html[data-phone] .layer, html[data-phone] .term .tb, html[data-phone] .map[data-fit="6"] { overscroll-behavior: auto; }

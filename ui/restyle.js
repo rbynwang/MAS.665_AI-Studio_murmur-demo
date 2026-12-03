@@ -1,8 +1,8 @@
 /* The demo page's frame. It holds the page itself (Murmur_NG_Agent_Network_v6_Split_View.html, untouched) twice: once as the
    recorded replay (the page's own Split view and Data view), and once in its own Live mode, asking the live network.
    It dresses both with the deck's colours (deck_theme.css), the map by names only (map_names.css) and the frame's own rules
-   (page_frame.css; in the live page, on a phone, page_narrow.css too), switches between the three views, fits the owner's
-   panel to its column and flips the panel between its two views.
+   (page_frame.css, and page_phone.css for a phone), switches between the three views, fits the owner's panel to its column
+   and flips the panel between its two views.
 
    The live network's address is the one in this page's link (?live=<address>) or, with none, the one in live.json beside it
    ({"live": "<address>"}). It is used only once its /live/state.json has answered; with no answer the page stays on the
@@ -12,8 +12,7 @@ window.Preview = (function () {
   const $ = (id) => document.getElementById(id);
   const PAGE = 'Murmur_NG_Agent_Network_v6_Split_View.html', ASK_MS = 8000, QUARTER_MS = 900000, LAST_TQ = 400;
   const SHEETS = [['deck-font', 'https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&display=swap'], ['deck-theme', 'ui/deck_theme.css?v=7'],
-    ['deck-names', 'ui/map_names.css?v=9'], ['deck-frame', 'ui/page_frame.css?v=11']];
-  const NARROW = ['deck-narrow', 'ui/page_narrow.css?v=4'];
+    ['deck-names', 'ui/map_names.css?v=9'], ['deck-frame', 'ui/page_frame.css?v=11'], ['deck-phone', 'ui/page_phone.css?v=2']];
   const narrow = window.matchMedia('(max-width: 760px)');
   const state = { base: null, t0: '' };
 
@@ -23,12 +22,11 @@ window.Preview = (function () {
   function dress(frame) {
     const doc = inside(frame);
     if (!doc || !doc.head || !doc.getElementById('app') || doc.getElementById('deck-theme')) return;
-    SHEETS.concat(frame === live ? [NARROW] : []).forEach(([id, href]) => {
+    SHEETS.forEach(([id, href]) => {
       const link = doc.createElement('link'); link.id = id; link.rel = 'stylesheet'; link.href = new URL(href, location.href).href;
-      link.addEventListener('load', () => { frame.contentWindow.dispatchEvent(new Event('resize')); tall(); });     /* the map fits itself again */
+      link.addEventListener('load', () => frame.contentWindow.dispatchEvent(new Event('resize')));     /* the map fits itself again */
       doc.head.appendChild(link);
     });
-    if (frame === live && window.ResizeObserver) new ResizeObserver(tall).observe(doc.getElementById('app'));
   }
   [replay, live].forEach((f) => f.addEventListener('load', () => { dress(f); mode(now); hear(inside(f)); top(); }));
 
@@ -42,19 +40,20 @@ window.Preview = (function () {
   window.addEventListener('scroll', top, { passive: true });
 
   /* ---- the owner's panel: drawn for a column 500 wide and shown smaller, as one piece, in a narrower one; its two views.
-          On a phone nothing is scaled: the page and the panel take the phone's own width, and the live page is as tall as
-          what it holds, so the whole of it scrolls as one page. */
-  const fit = $('fit'), sheet = $('sheet'), left = $('left');
-  function size() { sheet.style.setProperty('--s', narrow.matches ? '1' : Math.max(0.7, Math.min(1, fit.clientWidth / 500)).toFixed(4)); }
-  function zoom() { [replay, live].forEach((f) => f.style.setProperty('--z', narrow.matches ? '1' : Math.min(1, left.clientWidth / 1180).toFixed(4))); }
-  let most = 0, wide = 0;                               /* the tallest the live page has been at this width: it only grows, so a short
-                                                           step does not pull the owner's view up under a reader */
-  function tall() {
-    const app = narrow.matches && now === 'user' && state.base && inside(live) && inside(live).getElementById('app');
-    if (!app) { live.style.height = ''; most = 0; return; }
-    if (wide !== window.innerWidth) { wide = window.innerWidth; most = 0; }
-    most = Math.max(most, Math.ceil(app.getBoundingClientRect().height));
-    live.style.height = most + 'px';
+          The page lays its map and its step panel side by side from 1180 wide, half each, so a narrower column shows it at
+          that width, smaller (--z). A phone in the Live user view shows it at 1180 too, one half at a time, each half as wide
+          as the phone (screens.js and narrow.css choose the half); the page's root then carries data-phone, which puts
+          page_phone.css in force. In the other two views a phone shows the recorded page at the phone's own width. */
+  const fit = $('fit'), sheet = $('sheet'), left = $('left'), WIDE = 1180;
+  const halves = () => narrow.matches && now === 'user';
+  function size() { sheet.style.setProperty('--s', Math.max(0.7, Math.min(1, fit.clientWidth / 500)).toFixed(4)); }
+  function zoom() {
+    const z = halves() ? left.clientWidth / (WIDE / 2) : narrow.matches ? 1 : Math.min(1, left.clientWidth / WIDE);
+    [replay, live].forEach((f) => {
+      f.style.setProperty('--z', z.toFixed(4));
+      const doc = inside(f);
+      if (doc && doc.documentElement) doc.documentElement.toggleAttribute('data-phone', halves());
+    });
   }
   const tabs = [...document.querySelectorAll('#views button')];
   function view(v) { $('view-home').hidden = v !== 'home'; $('view-term').hidden = v !== 'term'; tabs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === v))); }
@@ -75,12 +74,12 @@ window.Preview = (function () {
       if (tab && tab.getAttribute('aria-selected') !== 'true') tab.click();
     }
     if (history.replaceState) history.replaceState(null, '', location.pathname + location.search + '#' + v);
-    size(); zoom(); tall();
+    size(); zoom();
     const frame = v === 'user' && state.base ? live : replay;
     if (frame.contentWindow) frame.contentWindow.dispatchEvent(new Event('resize'));     /* the map fits its new width */
   }
   pills.forEach((b) => b.addEventListener('click', () => mode(b.dataset.mode)));
-  window.addEventListener('resize', () => { size(); zoom(); tall(); });
+  window.addEventListener('resize', () => { size(); zoom(); });
   mode(now);
 
   /* ---- the live network: its address, taken as the page takes one (a web address with no sign-in), and its first answer */

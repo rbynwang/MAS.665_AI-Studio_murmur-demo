@@ -6,9 +6,9 @@
 <title>Murmur live demo: the agent network, and one home as its owner sees it</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="ui/restyle.css?v=13">
-<link rel="stylesheet" href="ui/phone.css?v=13">
-<link rel="stylesheet" href="ui/narrow.css?v=5">
+<link rel="stylesheet" href="ui/restyle.css?v=14">
+<link rel="stylesheet" href="ui/phone.css?v=14">
+<link rel="stylesheet" href="ui/narrow.css?v=8">
 </head>
 <body>
 
@@ -19,9 +19,13 @@
      evening now playing, in step with the map. With none, the page says "recorded run" and the panel plays the one run it
      carries: data/home71_run.json, copied from the home's decision log as the record door serves it. The words on this page
      that are not from a run's rows are the labels.
-     Top: the logo, which leads to the front page (pitch/), the page's three views, and beside them the panel's two. Split view
-     and Data view are the recorded page's own, whole, switched by the page's own tabs. Live user opens first.
-     On a phone the three parts follow one another down one page: the network, the owner's view, the terminal. -->
+     Top: the logo, which leads to the front page (pitch/), and the page's three views; over the panel's column, the panel's
+     own two. Split view and Data view are the recorded page's own, whole, switched by the page's own tabs. Live user opens first.
+     On a phone Live user is three screens, each one phone screen high, one under the other: the network (the page's map and
+     its Back, Next and Auto), the step on screen (the page's step panel, its terminal and its timeline), and the owner's
+     panel. Only the screens scroll: the top bar and the bar at the foot stay. The first two are the two halves of the same
+     page, shown through one window that stays in place (.win) while the reader scrolls past its two stops (.stop); the bar
+     at the foot (#nav) names the three and goes to each. -->
 <header class="modes">
   <a class="brand" href="pitch/"><img src="pitch/assets/murmur_wordmark.svg" alt="murmur: back to the front page" width="592" height="96"></a>
   <div class="seg" id="modes" role="group" aria-label="The page shows">
@@ -29,20 +33,23 @@
     <button type="button" data-mode="data" aria-pressed="false">Data view</button>
     <button type="button" data-mode="user" aria-pressed="true">Live user</button>
   </div>
-  <div class="views"><div class="seg small" id="views" role="group" aria-label="The owner's panel shows">
-    <button type="button" data-view="home" aria-pressed="true">Owner’s view</button>
-    <button type="button" data-view="term" aria-pressed="false">Terminal</button>
-  </div></div>
 </header>
 
-<main class="stage">
-  <div class="left" id="left"><p class="sect">The agent network<span id="net-clock"></span></p><iframe class="page" id="page" title="The recorded page" src="Murmur_NG_Agent_Network_v6_Split_View.html?replay=1#split"></iframe><iframe class="page" id="live" title="The live page"></iframe></div>
+<main class="stage" id="stage">
+  <div class="left" id="left">
+    <div class="win" id="win"><iframe class="page" id="page" title="The recorded page" src="Murmur_NG_Agent_Network_v6_Split_View.html?replay=1#split"></iframe><iframe class="page" id="live" title="The live page"></iframe></div>
+    <i class="stop" aria-hidden="true"></i>
+    <i class="stop" aria-hidden="true"></i>
+  </div>
 
   <aside class="side" id="fit">
+    <div class="views"><div class="seg small" id="views" role="group" aria-label="The owner's panel shows">
+      <button type="button" data-view="home" aria-pressed="true">Owner’s view</button>
+      <button type="button" data-view="term" aria-pressed="false">Terminal</button>
+    </div></div>
     <div class="sheet" id="sheet">
 
       <section class="view home" id="view-home">
-        <p class="sect">Owner’s view</p>
         <header class="top"><b id="label">Home</b><span class="rec" id="rec"></span><span class="clock" id="clock"></span><span class="pill" id="pill">Sale tonight</span></header>
         <div class="scroll" id="scroll">
           <p class="lab">CONNECTED</p>
@@ -78,7 +85,6 @@
       </section>
 
       <section class="view term" id="view-term" hidden>
-        <p class="sect">Terminal</p>
         <header class="top"><b id="node">node</b><span class="clock" id="clock-term"></span><span class="pill" id="pill-term">record</span></header>
         <div class="lines" id="lines"></div>
         <footer class="dock">
@@ -91,6 +97,13 @@
     </div>
   </aside>
 </main>
+
+<nav class="nav" id="nav" aria-label="The three screens">
+  <button type="button" data-part="map" aria-current="true"><i>1</i>Network</button>
+  <button type="button" data-part="step"><i>2</i>Step</button>
+  <button type="button" data-part="owner"><i>3</i>Owner</button>
+  <span id="net-clock"></span>
+</nav>
 
 <template id="t-know"><div><span></span><b></b></div></template>
 <template id="t-day"><p class="day"></p></template>
@@ -108,9 +121,10 @@
 <template id="t-row"><section class="row"><h4><b></b><i></i></h4></section></template>
 <template id="t-rl"><p><i></i><span></span></p></template>
 
-<script src="ui/restyle.js?v=16"></script>
+<script src="ui/restyle.js?v=18"></script>
 <script src="ui/run_lines.js?v=6"></script>
-<script src="ui/phone.js?v=15"></script>
+<script src="ui/phone.js?v=16"></script>
 <script src="ui/follow.js?v=1"></script>
+<script src="ui/screens.js?v=3"></script>
 </body>
 </html>

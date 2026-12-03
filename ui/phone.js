@@ -9,7 +9,6 @@ window.Panel = (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
   const stamp = (id) => $(id).content.firstElementChild.cloneNode(true);
-  const narrow = window.Preview.narrow;
   const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   const when = (ts) => DAYS[new Date(ts.slice(0, 10) + 'T12:00:00').getDay()] + ' ' + ts.slice(11, 16);
   const mean = (a) => (a.reduce((s, v) => s + v, 0) / a.length).toFixed(1);
@@ -21,14 +20,12 @@ window.Panel = (function () {
   const S = { sale: '', end: '', note: null, reading: false, kept: false, list: null, exchange: null, open: true, hand: false, drawn: '' };
 
   /* ---- small pieces */
-  /* the newest at the foot of its own box. On a phone the owner's view is part of the page, which is left where the reader is */
-  const down = (box) => { if (box.id === 'lines' || !narrow.matches) box.scrollTop = box.scrollHeight; };
+  const down = (box) => { box.scrollTop = box.scrollHeight; };     /* the newest at the foot of its own box */
   function warn(words, tone) { [$('meta'), $('meta-term')].forEach((m) => { m.textContent = words; m.dataset.tone = tone || ''; }); }
   function why(words, tone) { $('why').textContent = words; $('why').dataset.tone = tone || ''; $('why').hidden = !words; }
   /* what can be started: large tiles, or small chips that leave the panel to the conversation. "Scenarios" switches between
-     the two. Until the reader has pressed it, the tiles are large while the conversation is empty and small once it has begun.
-     On a phone they are always large. */
-  function lay() { const on = S.open || narrow.matches; $('start').dataset.small = on ? '' : '1'; $('more').setAttribute('aria-expanded', String(on)); }
+     the two. Until the reader has pressed it, the tiles are large while the conversation is empty and small once it has begun. */
+  function lay() { const on = S.open; $('start').dataset.small = on ? '' : '1'; $('more').setAttribute('aria-expanded', String(on)); }
   function say(node) { $('talk').appendChild(node); if (S.open && !S.hand) { S.open = false; lay(); } down($('scroll')); return node; }
   function open(on) { S.open = on; why(''); lay(); down($('scroll')); }
   function pill(words, tone) { $('pill').textContent = words; $('pill').dataset.tone = tone || ''; }
@@ -160,7 +157,6 @@ window.Panel = (function () {
       $('cmds').appendChild(chip);
     });
     $('more').addEventListener('click', () => { S.hand = true; open(!S.open); });
-    narrow.addEventListener('change', lay);
     lay();
   }
 
