@@ -29,9 +29,20 @@ i { font-style: normal; }
 .flock i { position: absolute; width: 20px; height: 20px; background: var(--blue); }
 .flock i[data-tone="violet"] { background: var(--cover-violet); }
 .flock i[data-tone="orange"] { background: var(--orange); }
-.cover { position: relative; width: min(100%, 640px); }
+.cover { position: relative; width: min(100%, 700px); display: flex; flex-direction: column; align-items: center; text-align: center; }
 .mark { display: block; width: 100%; height: auto; }
-.tag { margin-top: clamp(18px, 2.6vw, 34px); font-size: clamp(24px, 3.6vw, 46px); line-height: 1.24; letter-spacing: -.01em; }
+.hero .mark { width: min(88%, 500px); }
+.tag { margin-top: clamp(14px, 1.6vw, 22px); font-size: clamp(17px, 1.6vw, 24px); line-height: 1.25; font-weight: 500; letter-spacing: -.01em; }
+
+/* the codes on the cover, for a phone pointed at the screen: each image carries its own white quiet border */
+.codes { --gap: clamp(12px, 2.6vw, 34px); display: flex; justify-content: center; gap: var(--gap); width: 100%; margin-top: clamp(38px, 9vh, 84px); }
+.codes li { flex: 0 0 calc((100% - 2 * var(--gap)) / 3); min-width: 0; }      /* a third of the row each, centred when there are fewer than three */
+.codes a { display: block; }
+.codes img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 6px 24px #0000001F; image-rendering: pixelated; transition: transform .15s; }
+.codes a:hover img, .codes a:focus-visible img { transform: translateY(-3px); }
+.codes a:focus-visible { outline: 2px solid var(--blue); outline-offset: 5px; border-radius: 12px; }
+.codes b { display: block; margin-top: 14px; font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--blue); }
+.codes span { display: block; margin-top: 4px; font: 400 10.5px/1.45 var(--mono); color: var(--soft); overflow-wrap: anywhere; }
 .corner { position: absolute; bottom: 30px; font: 400 11px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
 .corner.left { left: var(--side); }
 .corner.right { right: var(--side); }

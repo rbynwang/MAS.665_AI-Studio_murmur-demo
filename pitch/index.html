@@ -8,18 +8,29 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="pitch.css?v=3">
+<link rel="stylesheet" href="pitch.css?v=7">
 </head>
 <body>
 
-<!-- The cover: the deck's first slide. The squares are placed by pitch.js. -->
+<!-- The cover: the deck's first slide, with the codes a phone can read from the screen. The squares are placed by pitch.js.
+     Each code is also a link to the address it holds, and each image was read back as that address before it was put here. -->
 <header class="hero" id="top">
   <div class="flock" aria-hidden="true"></div>
   <div class="cover">
     <img class="mark" src="assets/murmur_wordmark.svg" alt="murmur" width="592" height="96">
     <p class="tag">Agent network for community energy coordination</p>
+    <ul class="codes">
+      <li><a href="https://www.linkedin.com/qr/AQDdJawthNaZ6ypC3Amu7SczR3afd93v9bI_WQLrTRoDP16GFY5CU-GwrsDyAjeeGV3lswjvWiYO3cZSDnUaLe19edLfrzJuSI4">
+        <img src="assets/qr_linkedin.png" alt="QR code: LinkedIn" width="912" height="912">
+        <b>LinkedIn</b><span>linkedin.com</span></a></li>
+      <li><a data-demo href="../">
+        <img src="assets/qr_demo.png" alt="QR code: the live demo" width="656" height="656">
+        <b>Live demo</b><span>rbynwang.github.io/MAS.665_AI-Studio_murmur-demo</span></a></li>
+      <li><a href="https://github.com/rbynwang/murmur-dev">
+        <img src="assets/qr_github.png" alt="QR code: the code on GitHub" width="592" height="592">
+        <b>GitHub</b><span>github.com/rbynwang/murmur-dev</span></a></li>
+    </ul>
   </div>
-  <p class="corner left">48 evenings · 200 homes · 2 buildings</p>
   <a class="corner right" href="#problem">Scroll <i aria-hidden="true">↓</i></a>
 </header>
 
