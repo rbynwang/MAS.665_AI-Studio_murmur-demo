@@ -64,6 +64,19 @@ window.Preview = (function () {
           network it is the recorded page with the panel beside it. The live page is loaded once the network has answered. */
   const MODES = ['split', 'data', 'user'], pills = [...document.querySelectorAll('#modes button')];
   let now = MODES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'user';
+  /* The live page plays by itself: its Auto is on from the start. The recorded page starts with Auto off and waits for Next,
+     so in Live user with no live network its Auto is pressed for the reader, once. The page makes itself ready a moment after
+     its frame has loaded (FG.ready), so the press waits for that, asking again for up to 20 seconds. */
+  const PLAY_MS = 250, PLAY_TRIES = 80;
+  let played = false, tries = 0, again = 0;
+  function play() {
+    if (played || now !== 'user' || document.body.dataset.feed !== 'recorded') return;
+    const doc = inside(replay), auto = doc && doc.getElementById('b-auto'), FG = doc && replay.contentWindow.FG;
+    clearTimeout(again);
+    if (!auto || !FG || !FG.ready) { if (tries++ < PLAY_TRIES) again = setTimeout(play, PLAY_MS); return; }
+    played = true;
+    if (!FG.S.auto) auto.click();
+  }
   function mode(v) {
     now = v; document.body.dataset.mode = v;
     pills.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === v)));
@@ -77,6 +90,7 @@ window.Preview = (function () {
     size(); zoom();
     const frame = v === 'user' && state.base ? live : replay;
     if (frame.contentWindow) frame.contentWindow.dispatchEvent(new Event('resize'));     /* the map fits its new width */
+    play();
   }
   pills.forEach((b) => b.addEventListener('click', () => mode(b.dataset.mode)));
   window.addEventListener('resize', () => { size(); zoom(); });
