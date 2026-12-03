@@ -11,7 +11,10 @@
 
    With no live network: the one recorded run this page carries (data/home71_run.json) is played by the panel itself when the
    note is sent, a row every 280 ms. There is no model here, so a note the record doesn't hold can't be read, and the six grid
-   events have no recorded run: the panel says so where they are chosen, and plays nothing it doesn't have. */
+   events have no recorded run: the panel says so where they are chosen, and plays nothing it doesn't have.
+
+   A network that answers later (the frame keeps asking, and says so through Preview.later) takes the record's place where the
+   page stands: a recorded run that is playing stops, its rows are cleared, and the panel follows the live network from there. */
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
@@ -21,7 +24,7 @@
   const SAID = { fire: 'Sent. The agents are recalculating.', vote: 'Your vote is in for the next event.', again: 'You have voted in this round.',
     done: 'All of tonight’s events are used.', closed: 'Events open while an evening is running.' };
   const plain = (s) => s.trim().replace(/^note\s+/i, '').replace(/^["“”']+|["“”']+$/g, '').trim().toLowerCase().replace(/\s+/g, ' ');
-  const F = { base: null, record: null, note: '', run: null, rows: [], seed: null, last: -1, down: false, busy: false, playing: false, played: false, id: null };
+  const F = { base: null, record: null, note: '', run: null, rows: [], seed: null, last: -1, down: false, busy: false, playing: false, played: false, timer: 0, id: null };
 
   /* ---- where a thing is said: under the tiles of the owner's view, or under the terminal's prompt */
   function tell(where, words, tone) { if (where === 'term') { $('meta-term').textContent = words; $('meta-term').dataset.tone = tone || ''; } else P.why(words, tone); }
@@ -125,8 +128,13 @@
     (function next() {
       if (k >= rows.length) { F.playing = false; lock(false); return; }
       P.row(rows[k], rows); P.context(P.pieces(rows)); P.time(rows[k].at_ts); k += 1;
-      setTimeout(next, ROW_MS);
+      F.timer = setTimeout(next, ROW_MS);
     })();
+  }
+  function upgrade(base) {                                /* the network answered after the page had started on the record */
+    clearTimeout(F.timer); F.playing = false; lock(false);
+    P.reset(); tell('term', '', '');
+    live(base);
   }
   function recorded() {
     $('rec').textContent = 'recorded run';
@@ -159,6 +167,6 @@
     $('composer').addEventListener('submit', (e) => { e.preventDefault(); send($('note').value, 'home'); });
     $('prompt').addEventListener('submit', (e) => { e.preventDefault(); command($('cmd').value); });
     return V.ready;
-  }).then((base) => (base ? live(base) : recorded()))
+  }).then((base) => { if (base) return live(base); recorded(); V.later.then(upgrade); })
     .catch((e) => { P.warn('The recorded run could not be read: ' + e.message); document.body.dataset.ready = '0'; });
 })();

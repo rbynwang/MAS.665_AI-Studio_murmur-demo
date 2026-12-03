@@ -5,12 +5,13 @@
    and flips the panel between its two views.
 
    The live network's address is the one in this page's link (?live=<address>) or, with none, the one in live.json beside it
-   ({"live": "<address>"}). It is used only once its /live/state.json has answered; with no answer the page stays on the
-   recorded run. What the owner's panel shows is phone.js, and how it follows the network is follow.js. */
+   ({"live": "<address>"}). It is used only once its /live/state.json has answered; with no answer the page starts on the
+   recorded run and keeps asking, and becomes the live page where it stands at the first answer. What the owner's panel
+   shows is phone.js, and how it follows the network is follow.js. */
 window.Preview = (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
-  const PAGE = 'Murmur_NG_Agent_Network_v6_Split_View.html', ASK_MS = 8000, QUARTER_MS = 900000, LAST_TQ = 400;
+  const PAGE = 'Murmur_NG_Agent_Network_v6_Split_View.html', ASK_MS = 12000, AGAIN_MS = 4000, QUARTER_MS = 900000, LAST_TQ = 400;
   const SHEETS = [['deck-font', 'https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&display=swap'], ['deck-theme', 'ui/deck_theme.css?v=7'],
     ['deck-names', 'ui/map_names.css?v=9'], ['deck-frame', 'ui/page_frame.css?v=11'], ['deck-phone', 'ui/page_phone.css?v=2']];
   const narrow = window.matchMedia('(max-width: 760px)');
@@ -77,6 +78,12 @@ window.Preview = (function () {
     played = true;
     if (!FG.S.auto) auto.click();
   }
+  function rest() {                                       /* the live page takes the recorded one's place: its Auto, if this pressed it, is let go */
+    clearTimeout(again);
+    const doc = inside(replay), auto = doc && doc.getElementById('b-auto'), FG = doc && replay.contentWindow.FG;
+    if (played && now === 'user' && auto && FG && FG.S.auto) auto.click();
+    played = true;
+  }
   function mode(v) {
     now = v; document.body.dataset.mode = v;
     pills.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === v)));
@@ -108,15 +115,25 @@ window.Preview = (function () {
       .then((r) => { if (!r.ok) throw new Error('status ' + r.status); return r.json(); }).finally(() => clearTimeout(timer));
   }
   const start = (j) => (j && j.v2 && j.v2.timeline && typeof j.v2.timeline.t0 === 'string' ? j.v2.timeline.t0 : '');
+  const first = (at) => get(at + '/live/state.json?since=0');
+  function found(at, j) { state.base = at; state.t0 = start(j); document.body.dataset.feed = 'live'; }
+  /* An address that did not answer the first time (a link that was reconnecting, say) is asked again every AGAIN_MS for as
+     long as the page is open. The first answer that names the timeline's start makes this the live page where it stands: the
+     live frame is loaded (mode), the recorded page stops playing by itself, and the owner's panel is told (later). */
+  let told = null;
+  const later = new Promise((ok) => { told = ok; });
+  function retry(at) {
+    setTimeout(() => first(at).then((j) => { if (!start(j)) throw new Error('no timeline yet'); return j; })
+      .then((j) => { found(at, j); rest(); mode(now); told(at); }, () => retry(at)), AGAIN_MS);
+  }
   const given = new URLSearchParams(location.search).get('live');
   const ready = (given ? Promise.resolve(given) : get('live.json').then((j) => (j && typeof j.live === 'string' ? j.live : null)))
-    .then((found) => { const at = found && address(found); return at ? get(at + '/live/state.json?since=0').then((j) => ({ base: at, t0: start(j) })) : null; })
+    .then((link) => { const at = link && address(link); return at ? first(at).then((j) => { found(at, j); return at; }, () => { retry(at); return null; }) : null; })
     .catch(() => null)
-    .then((got) => {
-      if (got) { state.base = got.base; state.t0 = got.t0; }
-      document.body.dataset.feed = got ? 'live' : 'recorded';
+    .then((base) => {
+      if (!base) document.body.dataset.feed = 'recorded';
       mode(now);
-      return state.base;
+      return base;
     });
 
   /* ---- the dataset time on the live page's screen, "2025-01-28 18:30", or null while it shows none. A moment that is not the
@@ -145,5 +162,5 @@ window.Preview = (function () {
     return null;
   }
 
-  return { ready, screen, narrow, get base() { return state.base; } };
+  return { ready, later, screen, narrow, get base() { return state.base; } };
 })();
